@@ -1,0 +1,8 @@
+{
+  "name": "Moose",
+  "description": "Moose Luxury Vanity Bags — Boutique storefront, inventory studio, instant customer knock chat, and Gmail message notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,572 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A luxury vanity bag or handbag item in the Moose boutique catalog.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Display name of the vanity bag."
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Short editorial tagline for the bag."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Vanity Cases", "Totes", "Mini Pouches", "Crossbody"],
+          "description": "Storefront category."
+        },
+        "price": {
+          "type": "number",
+          "description": "Unit price in USD."
+        },
+        "originalPrice": {
+          "type": "number",
+          "description": "Optional compare-at price in USD."
+        },
+        "stock": {
+          "type": "integer",
+          "description": "Current available inventory quantity."
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique inventory SKU."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500,
+          "description": "Detailed product craftsmanship and care notes."
+        },
+        "dimensions": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Physical dimensions (L x W x H)."
+        },
+        "capacityNote": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "What fits inside guide for buyers."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Primary studio product image path or URL."
+        },
+        "backdropTint": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30,
+          "description": "Hex background tone for studio frame."
+        },
+        "colors": {
+          "type": "array",
+          "description": "Bounded list of available color names (max 8)."
+        },
+        "colorHexes": {
+          "type": "array",
+          "description": "Bounded list of corresponding hex codes (max 8)."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Average customer rating (0 to 5)."
+        },
+        "reviewCount": {
+          "type": "integer",
+          "description": "Total number of reviews."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether highlighted in featured storefront grid."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether visible to customers on storefront."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "subtitle",
+        "category",
+        "price",
+        "stock",
+        "sku",
+        "description",
+        "dimensions",
+        "imageUrl",
+        "colors",
+        "colorHexes",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer review on a Moose vanity bag.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "authorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 800
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["productId", "authorId", "authorName", "rating", "comment", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer checkout order containing delivery PII and line items.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "address": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Cash on Delivery", "Card Express"]
+        },
+        "itemSummary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "shipped", "delivered", "cancelled"]
+        },
+        "trackingCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Buyer-facing Moose order tracking code."
+        },
+        "carrier": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Courier or delivery partner name."
+        },
+        "trackingNumber": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Courier tracking or waybill number."
+        },
+        "estimatedDelivery": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Estimated delivery window displayed to buyer."
+        },
+        "statusNote": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Atelier status update note visible on buyer order tracker."
+        },
+        "gmailNotified": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "customerName",
+        "customerEmail",
+        "phone",
+        "address",
+        "paymentMethod",
+        "itemSummary",
+        "itemCount",
+        "subtotal",
+        "discount",
+        "total",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Customer knock conversation thread with Moose concierge.",
+      "type": "object",
+      "properties": {
+        "customerUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "productName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "lastMessage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "lastSenderRole": {
+          "type": "string",
+          "enum": ["customer", "seller"]
+        },
+        "unreadByAdmin": {
+          "type": "integer"
+        },
+        "unreadByCustomer": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "customerUid",
+        "customerName",
+        "customerEmail",
+        "lastMessage",
+        "lastSenderRole",
+        "unreadByAdmin",
+        "unreadByCustomer",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual instant reply message inside a customer knock thread.",
+      "type": "object",
+      "properties": {
+        "chatId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "customerUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "senderUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["customer", "seller"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "productName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "chatId",
+        "customerUid",
+        "senderUid",
+        "senderName",
+        "senderRole",
+        "text",
+        "createdAt"
+      ]
+    },
+    "NotificationLog": {
+      "title": "NotificationLog",
+      "description": "Seller Gmail notification dispatch log.",
+      "type": "object",
+      "properties": {
+        "recipientEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["knock_alert", "order_alert", "customer_reply"]
+        },
+        "relatedId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "sentByUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "recipientEmail",
+        "subject",
+        "kind",
+        "sentByUid",
+        "createdAt"
+      ]
+    },
+    "Subscriber": {
+      "title": "Subscriber",
+      "description": "Newsletter mailing list subscriber for new luxury arrivals.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "source": {
+          "type": "string",
+          "enum": ["footer_newsletter"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "source", "createdAt"]
+    },
+    "SiteContent": {
+      "title": "SiteContent",
+      "description": "Editable storefront page copy, hero imagery, promo banner, and footer settings managed by Moderator.",
+      "type": "object",
+      "properties": {
+        "promoBannerEnabled": { "type": "boolean" },
+        "promoBannerText": { "type": "string", "minLength": 0, "maxLength": 180 },
+        "heroEyebrow": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "heroTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "heroSubtitle": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "heroPrimaryCta": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "heroSecondaryCta": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "heroImageUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "heroFeaturedLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "heroFeaturedTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "collectionEyebrow": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "collectionTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "galleryEyebrow": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "galleryTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "reviewsEyebrow": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "reviewsTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "reviewsSubtitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "footerTagline": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "newsletterEyebrow": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "newsletterTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "newsletterDescription": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "promoBannerEnabled",
+        "promoBannerText",
+        "heroEyebrow",
+        "heroTitle",
+        "heroSubtitle",
+        "heroPrimaryCta",
+        "heroSecondaryCta",
+        "heroImageUrl",
+        "heroFeaturedLabel",
+        "heroFeaturedTitle",
+        "collectionEyebrow",
+        "collectionTitle",
+        "galleryEyebrow",
+        "galleryTitle",
+        "reviewsEyebrow",
+        "reviewsTitle",
+        "reviewsSubtitle",
+        "brandName",
+        "footerTagline",
+        "newsletterEyebrow",
+        "newsletterTitle",
+        "newsletterDescription",
+        "updatedAt"
+      ]
+    },
+    "LookbookItem": {
+      "title": "LookbookItem",
+      "description": "Studio photo or atelier video reel displayed in the Moose Lookbook Gallery.",
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["photo", "video"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subtitle": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "videoUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "durationSec": { "type": "integer" },
+        "linkedProductId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kind", "title", "subtitle", "imageUrl", "active", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Moose vanity bag catalog and inventory records."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews linked to products."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated by userId and admin access."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Customer knock conversation metadata."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time knock messages and seller instant replies."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationLog" },
+      "description": "Admin-only log of Gmail notifications sent from Moose Studio."
+    },
+    "/subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/Subscriber" },
+      "description": "Newsletter mailing list emails for luxury arrivals (PII isolated to admin reads)."
+    },
+    "/siteContent/{contentId}": {
+      "schema": { "$ref": "#/entities/SiteContent" },
+      "description": "Public storefront page copy and layout settings editable by Moderator."
+    },
+    "/lookbook/{itemId}": {
+      "schema": { "$ref": "#/entities/LookbookItem" },
+      "description": "Public studio photos and atelier video reels managed by Moderator."
+    }
+  }
+}
